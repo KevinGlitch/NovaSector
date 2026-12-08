@@ -44,10 +44,18 @@
 		icon_state="smelter_on"
 		add_load(power_cost)
 		if(istype(ore))
-			var/obj/item/stack/new_stack = new ore.refined_type(null, min(5, ore.amount), FALSE)
-			new_stack.moveToNullspace()
-			ore.use(min(5, ore.amount))
-			ore = new_stack
+			//AZRE: Fix slag (or any 'ore' with a null refined_type) causing the machine to clog. Simply output the unsmeltable stack.
+			if(isnull(ore.refined_type))
+				//AZRE TODO: Figure out how to make this work! This can still hit a runtime later!
+				var/obj/item/stack/new_stack = new ore.type(null, ore.amount, FALSE)
+				new_stack.moveToNullspace()
+				ore.use(ore.amount)
+				ore = new_stack
+			else
+				var/obj/item/stack/new_stack = new ore.refined_type(null, min(5, ore.amount), FALSE)
+				new_stack.moveToNullspace()
+				ore.use(min(5, ore.amount))
+				ore = new_stack
 		else
 			ore.fire_act(1400)
 		withheld = ore

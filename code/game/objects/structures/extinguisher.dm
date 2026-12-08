@@ -189,3 +189,35 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/extinguisher_cabinet, 29)
 	icon_state = "extinguisher" //Reuses wallmount icon, but no door overlay
 	result_path = /obj/structure/extinguisher_cabinet
 	pixel_shift = 29
+
+//AZRE: Advanced Fire Extinguisher color-schemed cabinet.
+/obj/item/wallframe/extinguisher_cabinet/advanced
+	name = "advanced extinguisher cabinet frame"
+	desc = "Used for building wall-mounted advanced extinguisher cabinets."
+	icon_state = "advextinguisher"
+	result_path = /obj/structure/extinguisher_cabinet/advanced
+
+/obj/structure/extinguisher_cabinet/advanced
+	name = "extinguisher cabinet"
+	desc = "A small wall mounted cabinet designed to hold a fire extinguisher."
+	icon_state = "advextinguisher"
+
+/obj/structure/extinguisher_cabinet/advanced/update_icon_state()
+	icon_state = "advextinguisher"
+
+	if(isnull(stored_extinguisher))
+		icon_state += ""
+	else if(istype(stored_extinguisher, /obj/item/extinguisher/mini))
+		icon_state += "_mini"
+	else if(istype(stored_extinguisher, /obj/item/extinguisher/advanced))
+		icon_state += "_advanced"
+	else if(istype(stored_extinguisher, /obj/item/extinguisher/crafted))
+		icon_state += "_crafted"
+	else if(istype(stored_extinguisher, /obj/item/extinguisher))
+		icon_state += "_default"
+
+	return ..()
+
+/obj/structure/extinguisher_cabinet/advanced/update_overlays()
+	. = ..()
+	. += mutable_appearance(icon, opened ? "advdoor_open" : "advdoor")

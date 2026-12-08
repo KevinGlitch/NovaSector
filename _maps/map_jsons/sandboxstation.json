@@ -1,0 +1,22 @@
+{
+	"version": 1,
+	"map_name": "Sandbox",
+	"map_path": "map_files/SandboxStation",
+	"map_file": "SandboxStation.dmm",
+	"exclude_from_ci": false,
+	"space_ruin_levels": 0,
+	"space_empty_levels": 0,
+	"planetary": 0,
+	"give_players_hooks": 1,
+	"traits": [
+		{
+			"Linkage": "Cross"
+		},
+		{
+			"Linkage": "Cross"
+		},
+		{
+			"Linkage": "Cross"
+		}
+	]
+}

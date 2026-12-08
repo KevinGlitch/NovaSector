@@ -324,6 +324,7 @@ GLOBAL_LIST_INIT(sand_recipes, list(\
 	icon_state = "slag"
 	singular_name = "slag chunk"
 	merge_type = /obj/item/stack/ore/slag
+	refined_type = /obj/item/stack/ore/slag //AZRE: Fixes the smelter getting stuck on this item.
 
 /obj/item/gibtonite
 	name = "gibtonite ore"

@@ -323,6 +323,15 @@ const GASES = [
     color: 'green',
   },
   // NOVA EDIT ADDITION END
+  // STORMDRIVE EDIT ADDITION START
+  {
+    id: 'constricted_plasma',
+    path: '/datum/gas/constricted_plasma',
+    name: 'Constricted Plasma',
+    label: 'Constricted Plasma',
+    color: 'violet',
+  },
+  // STORMDRIVE EDIT ADDITION END
 ] as const;
 
 // Returns gas label based on gasId

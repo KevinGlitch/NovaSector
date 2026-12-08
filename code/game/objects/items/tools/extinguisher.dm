@@ -39,6 +39,7 @@
 		/obj/structure/reagent_dispensers/watertank,
 		/obj/structure/reagent_dispensers/plumbed,
 		/obj/structure/reagent_dispensers/water_cooler,
+		/obj/machinery/plumbing/output,
 	)
 	/// something that should be replaced with base_icon_state
 	var/sprite_name = "fire_extinguisher"
@@ -205,6 +206,7 @@
 	tanktypes = list(
 		/obj/structure/reagent_dispensers/foamtank,
 		/obj/structure/reagent_dispensers/plumbed,
+		/obj/machinery/plumbing/output,
 	)
 	sprite_name = "foam_extinguisher"
 	precision = TRUE

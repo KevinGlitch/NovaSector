@@ -53,6 +53,7 @@ GAME_VERB(/mob, pray, VERB_PRAY, null)
 /// Used by communications consoles to message CentCom
 /proc/message_centcom(text, mob/sender)
 	var/msg = copytext_char(sanitize(text), 1, MAX_MESSAGE_LEN)
+	var/msg_raw = msg // NOVA EDIT ADDITION - CLAUDE_CENTCOM
 	GLOB.requests.message_centcom(sender.client, msg)
 	msg = span_adminnotice("<b><font color=orange>CENTCOM:</font>[ADMIN_FULLMONTY(sender)] [ADMIN_CENTCOM_REPLY(sender)]:</b> [msg]")
 	for(var/client/staff as anything in GLOB.admins)
@@ -61,6 +62,7 @@ GAME_VERB(/mob, pray, VERB_PRAY, null)
 	to_chat(GLOB.admins, msg, type = MESSAGE_TYPE_PRAYER, confidential = TRUE)
 	for(var/obj/machinery/computer/communications/console in GLOB.shuttle_caller_list)
 		console.override_cooldown()
+	claude_centcom_handle(msg_raw, sender) // NOVA EDIT ADDITION - CLAUDE_CENTCOM
 
 /// Used by communications consoles to message the Syndicate
 /proc/message_syndicate(text, mob/sender)

@@ -4,7 +4,12 @@ Module ID: CLAUDE_CENTCOM
 
 ### Description:
 
-Lets Claude answer messages sent to CentCom from a communications console, in character, using information about the round (station, shift time, security level, shuttle, crew manifest, and earlier CentCom messages this shift).
+Lets Claude answer messages sent to CentCom, in character, using information about the round (station, shift time, security level, shuttle, crew manifest, and earlier CentCom messages this shift).
+
+- Communications console messages to CentCom get a reply through the sender's headset.
+- Faxes sent to CentCom get a stamped fax reply printed on the fax machine they came from.
+
+Before a message is sent to Claude, admins get a warning with CANCEL and SEND NOW links (30 seconds by default), so they can answer it themselves instead.
 
 It is OFF at the start of every round. An admin turns it on or off with the "AI CentCom" button on the Helpful tab of the Secrets panel. Admins still see every CentCom message and every AI reply, and can still answer by hand.
 
@@ -15,7 +20,7 @@ CLAUDE_CENTCOM_API_KEY sk-ant-...
 CLAUDE_CENTCOM_MODEL claude-haiku-5-5
 CLAUDE_CENTCOM_MAX_TOKENS 300
 CLAUDE_CENTCOM_MAX_PER_ROUND 20
-CLAUDE_CENTCOM_REPLY_DELAY 15
+CLAUDE_CENTCOM_ADMIN_WINDOW 30
 ```
 
 Only the API key is required. The others show their defaults.
@@ -23,6 +28,7 @@ Only the API key is required. The others show their defaults.
 ### TG Proc/File Changes:
 
 - `code/modules/admin/verbs/pray.dm`: `/proc/message_centcom` calls `claude_centcom_handle()`
+- `code/modules/paperwork/fax.dm`: `/obj/machinery/fax/ui_act` (`send_special`) calls `claude_centcom_handle_fax()`
 - `tgui/packages/tgui/interfaces/Secrets.jsx`: `HelpfulTab` placeholder notice replaced with the toggle button
 
 ### Modular Overrides:

@@ -22,8 +22,8 @@
 	min_val = 0
 	protection = CONFIG_ENTRY_LOCKED
 
-/// Seconds to wait before the reply arrives, so it feels like someone typed it.
-/datum/config_entry/number/claude_centcom_reply_delay
-	default = 15
+/// Seconds admins get to CANCEL a message before it is sent to Claude. 0 sends right away.
+/datum/config_entry/number/claude_centcom_admin_window
+	default = 30
 	min_val = 0
-	max_val = 300
+	max_val = 600

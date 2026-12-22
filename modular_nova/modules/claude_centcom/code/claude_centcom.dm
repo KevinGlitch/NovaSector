@@ -156,8 +156,8 @@ GLOBAL_PROTECT(claude_centcom_history)
 			deliver_fax(reply)
 		else
 			deliver_headset(reply)
-	catch(var/exception/caught)
-		report_error("Runtime error while delivering the reply: [caught.name] ([caught.file]:[caught.line]). The reply was: \"[reply]\"")
+	catch(var/exception/delivery_error)
+		report_error("Runtime error while delivering the reply: [delivery_error.name] ([delivery_error.file]:[delivery_error.line]). The reply was: \"[reply]\"")
 	qdel(src)
 
 /// Sends the request and returns Claude's reply text, or null after reporting the error to admins.

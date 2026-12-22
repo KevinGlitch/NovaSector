@@ -11,6 +11,8 @@ Lets Claude answer messages sent to CentCom, in character, using information abo
 
 Before a message is sent to Claude, admins get a warning with CANCEL and SEND NOW links (30 seconds by default), so they can answer it themselves instead.
 
+If anything goes wrong (bad key, no credits, timeout, API down, unreadable response, a runtime error), the player gets nothing and admins get an "AI CentCom error" message with the details and a plain-words hint. Errors are also logged.
+
 It is OFF at the start of every round. An admin turns it on or off with the "AI CentCom" button on the Helpful tab of the Secrets panel. Admins still see every CentCom message and every AI reply, and can still answer by hand.
 
 Config (put in `config/nova/config_nova.txt`):

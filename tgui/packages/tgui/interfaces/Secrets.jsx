@@ -83,20 +83,24 @@ const DebuggingTab = (props) => {
 };
 
 const HelpfulTab = (props) => {
-  const { act } = useBackend();
+  const { act, data } = useBackend(); // NOVA EDIT CHANGE - CLAUDE_CENTCOM - ORIGINAL: const { act } = useBackend();
   return (
     <Stack fill vertical>
       <Stack.Item>
         <Stack fill>
+          {/* NOVA EDIT CHANGE START - CLAUDE_CENTCOM - ORIGINAL: NoticeBox "Your admin button here, coder!" */}
           <Stack.Item>
-            <NoticeBox
-              mb={-0.5}
+            <Button
+              icon="robot"
+              lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              height={lineHeightNormal}
-            >
-              Your admin button here, coder!
-            </NoticeBox>
+              color={data.claude_centcom_enabled ? 'good' : 'default'}
+              tooltip="When on, Claude answers messages sent to CentCom. Starts off every round."
+              content={`AI CentCom: ${data.claude_centcom_enabled ? 'ON' : 'OFF'}`}
+              onClick={() => act('claude_centcom_toggle')}
+            />
           </Stack.Item>
+          {/* NOVA EDIT CHANGE END */}
           <Stack.Item>
             <Button
               icon="plus"

@@ -382,6 +382,7 @@ GLOBAL_VAR_INIT(fax_autoprinting, FALSE)
 					break
 
 			log_fax(fax_paper, params["id"], params["name"])
+			claude_centcom_handle_fax(fax_paper, src, params["id"], usr) // NOVA EDIT ADDITION - CLAUDE_CENTCOM
 			loaded_item_ref = null
 			update_appearance()
 

@@ -256,3 +256,14 @@ SAVEFILE_UPLOAD_LIMIT 2000
 
 ## AI CentCom (Claude). Put your key after the space. Never share this file.
 CLAUDE_CENTCOM_API_KEY paste-your-key-here
+## Optional AI CentCom / Exobytech settings. Remove the # to change one. Values shown are the defaults.
+## Which Claude model answers.
+#CLAUDE_CENTCOM_MODEL claude-haiku-5-5
+## Longest reply allowed, in tokens (about 3/4 of a word each). Raise it if replies get cut off.
+#CLAUDE_CENTCOM_MAX_TOKENS 1500
+## Most AI replies per round, CentCom and Exobytech together. 0 means no limit.
+#CLAUDE_CENTCOM_MAX_PER_ROUND 20
+## Seconds admins get to CANCEL before a message goes to Claude. 0 sends right away.
+#CLAUDE_CENTCOM_ADMIN_WINDOW 30
+## Turns off the model's hidden thinking step (keeps replies cheap). Set to 0 only if a model refuses it.
+#CLAUDE_CENTCOM_DISABLE_THINKING 1

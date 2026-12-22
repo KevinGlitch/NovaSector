@@ -8,6 +8,7 @@ Lets Claude answer messages sent to CentCom, in character, using information abo
 
 - Communications console messages to CentCom get a reply through the sender's headset.
 - Faxes sent to CentCom get a stamped fax reply printed on the fax machine they came from.
+- Messages to Exobytech Regional Command (the comms console's "messagethefeds" button, SolFed in the code) get a headset reply from Exobytech, with its own personality. Exobytech cannot be faxed.
 
 Before a message is sent to Claude, admins get a warning with CANCEL and SEND NOW links (30 seconds by default), so they can answer it themselves instead.
 
@@ -20,9 +21,10 @@ Config (put in `config/nova/config_nova.txt`):
 ```
 CLAUDE_CENTCOM_API_KEY sk-ant-...
 CLAUDE_CENTCOM_MODEL claude-haiku-5-5
-CLAUDE_CENTCOM_MAX_TOKENS 300
+CLAUDE_CENTCOM_MAX_TOKENS 1500
 CLAUDE_CENTCOM_MAX_PER_ROUND 20
 CLAUDE_CENTCOM_ADMIN_WINDOW 30
+CLAUDE_CENTCOM_DISABLE_THINKING 1
 ```
 
 Only the API key is required. The others show their defaults.
@@ -30,6 +32,7 @@ Only the API key is required. The others show their defaults.
 ### TG Proc/File Changes:
 
 - `code/modules/admin/verbs/pray.dm`: `/proc/message_centcom` calls `claude_centcom_handle()`
+- `modular_nova/modules/goofsec/code/sol_fed.dm`: `finalizing_solfedmessage` calls `claude_centcom_handle_exobytech()`
 - `code/modules/paperwork/fax.dm`: `/obj/machinery/fax/ui_act` (`send_special`) calls `claude_centcom_handle_fax()`
 - `tgui/packages/tgui/interfaces/Secrets.jsx`: `HelpfulTab` placeholder notice replaced with the toggle button
 

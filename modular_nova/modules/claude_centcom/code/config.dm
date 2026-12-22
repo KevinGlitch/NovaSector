@@ -11,9 +11,9 @@
 
 /// Longest reply, in tokens.
 /datum/config_entry/number/claude_centcom_max_tokens
-	default = 300
+	default = 1500
 	min_val = 50
-	max_val = 2000
+	max_val = 8000
 	protection = CONFIG_ENTRY_LOCKED
 
 /// Most AI replies per round. 0 means no limit.
@@ -27,3 +27,9 @@
 	default = 30
 	min_val = 0
 	max_val = 600
+
+/// Turns off the model's hidden "thinking" step, which otherwise eats into max_tokens.
+/// On by default. Set CLAUDE_CENTCOM_DISABLE_THINKING 0 for models that refuse it.
+/datum/config_entry/flag/claude_centcom_disable_thinking
+	default = TRUE
+	protection = CONFIG_ENTRY_LOCKED

@@ -279,6 +279,7 @@ GLOBAL_LIST_INIT(call911_do_and_do_not, list(
 
 	to_chat(user, span_notice("Authorization confirmed. SolFed Intervention request sent, standby for official instructions."))
 	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, FALSE)
+	claude_centcom_handle_exobytech(GLOB.fedmessage, user) // CLAUDE_CENTCOM ADDITION
 
 /obj/machinery/computer/communications/proc/calling_911(mob/user, called_group_pretty = "EMTs", called_group = EMERGENCY_RESPONSE_EMT)
 	message_admins("[ADMIN_LOOKUPFLW(user)] is considering calling Exobytech [called_group_pretty].")

@@ -95,7 +95,7 @@ const HelpfulTab = (props) => {
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
               color={data.claude_centcom_enabled ? 'good' : 'default'}
-              tooltip="When on, Claude answers messages sent to CentCom. Starts off every round."
+              tooltip="When on, Claude answers messages and faxes sent to CentCom, and messages sent to Exobytech. Starts off every round."
               content={`AI CentCom: ${data.claude_centcom_enabled ? 'ON' : 'OFF'}`}
               onClick={() => act('claude_centcom_toggle')}
             />

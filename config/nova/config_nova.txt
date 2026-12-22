@@ -267,3 +267,5 @@ CLAUDE_CENTCOM_API_KEY paste-your-key-here
 #CLAUDE_CENTCOM_ADMIN_WINDOW 30
 ## Turns off the model's hidden thinking step (keeps replies cheap). Set to 0 only if a model refuses it.
 #CLAUDE_CENTCOM_DISABLE_THINKING 1
+## Lets the AI send command reports and change the alert level (never to Gamma). Set to 0 to make it reply only.
+#CLAUDE_CENTCOM_ALLOW_ACTIONS 1

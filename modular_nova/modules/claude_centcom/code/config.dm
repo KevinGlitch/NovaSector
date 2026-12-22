@@ -33,3 +33,9 @@
 /datum/config_entry/flag/claude_centcom_disable_thinking
 	default = TRUE
 	protection = CONFIG_ENTRY_LOCKED
+
+/// Lets Claude send command reports and change the alert level (never to Gamma). On by default.
+/// Set CLAUDE_CENTCOM_ALLOW_ACTIONS 0 to make it reply only.
+/datum/config_entry/flag/claude_centcom_allow_actions
+	default = TRUE
+	protection = CONFIG_ENTRY_LOCKED

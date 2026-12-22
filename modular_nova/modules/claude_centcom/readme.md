@@ -10,6 +10,13 @@ Lets Claude answer messages sent to CentCom, in character, using information abo
 - Faxes sent to CentCom get a stamped fax reply printed on the fax machine they came from.
 - Messages to Exobytech Regional Command (the comms console's "messagethefeds" button, SolFed in the code) get a headset reply from Exobytech, with its own personality. Exobytech cannot be faxed.
 
+Claude can also, when it decides it fits:
+
+- send a command report to the whole station (announced and printed at the consoles, or classified and only printed), as CentCom or as Exobytech Regional Command,
+- change the alert level, from a whitelist only: green, blue, red, delta, violet, orange, amber, plus epsilon (CentCom only) or federal (Exobytech only). Gamma is never allowed. The whitelist is checked again in code, not only in the prompt.
+
+Every action is announced to admins and logged. Set `CLAUDE_CENTCOM_ALLOW_ACTIONS 0` to make it reply only.
+
 Before a message is sent to Claude, admins get a warning with CANCEL and SEND NOW links (30 seconds by default), so they can answer it themselves instead.
 
 If anything goes wrong (bad key, no credits, timeout, API down, unreadable response, a runtime error), the player gets nothing and admins get an "AI CentCom error" message with the details and a plain-words hint. Errors are also logged.
@@ -25,6 +32,7 @@ CLAUDE_CENTCOM_MAX_TOKENS 1500
 CLAUDE_CENTCOM_MAX_PER_ROUND 20
 CLAUDE_CENTCOM_ADMIN_WINDOW 30
 CLAUDE_CENTCOM_DISABLE_THINKING 1
+CLAUDE_CENTCOM_ALLOW_ACTIONS 1
 ```
 
 Only the API key is required. The others show their defaults.
